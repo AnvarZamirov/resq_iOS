@@ -19,6 +19,7 @@ final class SOSViewModel: NSObject, ObservableObject, CLLocationManagerDelegate 
     private var cancellables = Set<AnyCancellable>()
     private let locationManager = CLLocationManager()
     private var currentCoordinate: CLLocationCoordinate2D?
+    private var lastKnownLocation: CLLocation?
     private var pendingChannel: PendingChannel?
     private var locationTimeoutWorkItem: DispatchWorkItem?
 
@@ -78,19 +79,19 @@ final class SOSViewModel: NSObject, ObservableObject, CLLocationManagerDelegate 
         sosStatusColor = .yellow
         pendingChannel = bluetoothService.isConnected ? .sim800 : .sms
 
-        // Таймаут ожидания (например, 8 секунд), чтобы не ждать бесконечно
+        // Таймаут ожидания: не отправляем, если не удалось получить реальную точную геопозицию
         locationTimeoutWorkItem?.cancel()
         let workItem = DispatchWorkItem { [weak self] in
             guard let self else { return }
             if self.isWaitingLocation {
                 self.isWaitingLocation = false
-                self.sosStatusText = "Не удалось точно определить позицию, отправляем SOS..."
-                self.sosStatusColor = .orange
-                self.sendPendingChannel()
+                self.pendingChannel = nil
+                self.sosStatusText = "Не удалось получить точную геопозицию. Включите Precise Location и повторите."
+                self.sosStatusColor = .red
             }
         }
         locationTimeoutWorkItem = workItem
-        DispatchQueue.main.asyncAfter(deadline: .now() + 8, execute: workItem)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12, execute: workItem)
     }
 
     private func sendViaSim800L() {
@@ -98,7 +99,12 @@ final class SOSViewModel: NSObject, ObservableObject, CLLocationManagerDelegate 
         sosStatusText = "Отправка SOS через SIM800L..."
         sosStatusColor = .red
 
-        let (latitude, longitude) = currentLocationOrFallback()
+        guard let (latitude, longitude) = currentAccurateLocation() else {
+            isSendingSOS = false
+            sosStatusText = "Нет точной геопозиции для отправки SOS"
+            sosStatusColor = .red
+            return
+        }
         let coord = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         lastSosCoordinate = coord
         let googleLink = "https://maps.google.com/?q=\(latitude),\(longitude)"
@@ -149,7 +155,12 @@ final class SOSViewModel: NSObject, ObservableObject, CLLocationManagerDelegate 
         sosStatusText = "Отправка SOS..."
         sosStatusColor = .red
 
-        let (latitude, longitude) = currentLocationOrFallback()
+        guard let (latitude, longitude) = currentAccurateLocation() else {
+            isSendingSOS = false
+            sosStatusText = "Нет точной геопозиции для отправки SOS"
+            sosStatusColor = .red
+            return
+        }
         let coord = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         lastSosCoordinate = coord
         let googleLink = "https://maps.google.com/?q=\(latitude),\(longitude)"
@@ -184,6 +195,9 @@ final class SOSViewModel: NSObject, ObservableObject, CLLocationManagerDelegate 
 
     private func setupLocation() {
         locationManager.delegate = self
+        locationManager.activityType = .otherNavigation
+        locationManager.distanceFilter = kCLDistanceFilterNone
+        locationManager.pausesLocationUpdatesAutomatically = false
         if #available(iOS 14.0, *) {
             locationManager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
         } else {
@@ -203,33 +217,45 @@ final class SOSViewModel: NSObject, ObservableObject, CLLocationManagerDelegate 
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
+            if #available(iOS 14.0, *),
+               locationManager.accuracyAuthorization == .reducedAccuracy {
+                locationManager.requestTemporaryFullAccuracyAuthorization(withPurposeKey: "SOSPreciseLocation")
+            }
             // Начинаем постоянное обновление, чтобы всегда иметь свежие координаты
             locationManager.startUpdatingLocation()
+            locationManager.requestLocation()
         default:
             break
         }
     }
 
-    private func currentLocationOrFallback() -> (Double, Double) {
-        // Жёстко заданные координаты точки отправки SOS
-        return (42.85677312968248, 74.68126576598674)
+    private func currentAccurateLocation() -> (Double, Double)? {
+        guard hasAccurateLocation(), let location = lastKnownLocation else { return nil }
+        let coordinate = location.coordinate
+        return (coordinate.latitude, coordinate.longitude)
     }
 
     private func hasAccurateLocation() -> Bool {
-        guard let _ = currentCoordinate else { return false }
-        if let location = locationManager.location {
-            let accuracy = location.horizontalAccuracy
-            // Чем меньше значение, тем точнее; < 50 м считаем «достаточно точной»
-            return accuracy > 0 && accuracy < 50
+        guard let location = lastKnownLocation else { return false }
+
+        let accuracy = location.horizontalAccuracy
+        let isFresh = abs(location.timestamp.timeIntervalSinceNow) < 15
+        let isPrecise = accuracy > 0 && accuracy <= 30
+
+        if #available(iOS 14.0, *) {
+            return isFresh && isPrecise && locationManager.accuracyAuthorization == .fullAccuracy
         }
-        return false
+
+        return isFresh && isPrecise
     }
 
     // MARK: - CLLocationManagerDelegate
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let last = locations.last else { return }
+        lastKnownLocation = last
         currentCoordinate = last.coordinate
+        lastSosCoordinate = last.coordinate
 
         // Если ждём точной координаты и она достигнута — отправляем SOS
         if isWaitingLocation && hasAccurateLocation() {
