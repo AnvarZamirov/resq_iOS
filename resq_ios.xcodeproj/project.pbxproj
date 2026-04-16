@@ -21,13 +21,44 @@
 			remoteGlobalIDString = 2E4D64CF2F59F57B00700951;
 			remoteInfo = resq_ios;
 		};
+		2E4D65142F5A079E00700951 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2E4D64C82F59F57B00700951 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2E4D650E2F5A079E00700951;
+			remoteInfo = info.plist;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2E4D651B2F5A079E00700951 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2E4D64D02F59F57B00700951 /* resq_ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = resq_ios.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E4D64DD2F59F57C00700951 /* resq_iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = resq_iosTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E4D64E72F59F57C00700951 /* resq_iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = resq_iosUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E4D650F2F5A079E00700951 /* info.plist.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = info.plist.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		2E4D65172F5A079E00700951 /* Exceptions for "info.plist" folder in "info.plist" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2E4D650E2F5A079E00700951 /* info.plist */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		2E4D64D22F59F57B00700951 /* resq_ios */ = {
@@ -43,6 +74,14 @@
 		2E4D64EA2F59F57C00700951 /* resq_iosUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = resq_iosUITests;
+			sourceTree = "<group>";
+		};
+		2E4D65102F5A079E00700951 /* info.plist */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2E4D65172F5A079E00700951 /* Exceptions for "info.plist" folder in "info.plist" target */,
+			);
+			path = info.plist;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +108,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2E4D650C2F5A079E00700951 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +124,7 @@
 				2E4D64D22F59F57B00700951 /* resq_ios */,
 				2E4D64E02F59F57C00700951 /* resq_iosTests */,
 				2E4D64EA2F59F57C00700951 /* resq_iosUITests */,
+				2E4D65102F5A079E00700951 /* info.plist */,
 				2E4D64D12F59F57B00700951 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +135,7 @@
 				2E4D64D02F59F57B00700951 /* resq_ios.app */,
 				2E4D64DD2F59F57C00700951 /* resq_iosTests.xctest */,
 				2E4D64E72F59F57C00700951 /* resq_iosUITests.xctest */,
+				2E4D650F2F5A079E00700951 /* info.plist.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,10 +150,12 @@
 				2E4D64CC2F59F57B00700951 /* Sources */,
 				2E4D64CD2F59F57B00700951 /* Frameworks */,
 				2E4D64CE2F59F57B00700951 /* Resources */,
+				2E4D651B2F5A079E00700951 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				2E4D65152F5A079E00700951 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2E4D64D22F59F57B00700951 /* resq_ios */,
@@ -163,6 +213,28 @@
 			productReference = 2E4D64E72F59F57C00700951 /* resq_iosUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		2E4D650E2F5A079E00700951 /* info.plist */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E4D65182F5A079E00700951 /* Build configuration list for PBXNativeTarget "info.plist" */;
+			buildPhases = (
+				2E4D650B2F5A079E00700951 /* Sources */,
+				2E4D650C2F5A079E00700951 /* Frameworks */,
+				2E4D650D2F5A079E00700951 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2E4D65102F5A079E00700951 /* info.plist */,
+			);
+			name = info.plist;
+			packageProductDependencies = (
+			);
+			productName = info.plist;
+			productReference = 2E4D650F2F5A079E00700951 /* info.plist.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +256,9 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = 2E4D64CF2F59F57B00700951;
 					};
+					2E4D650E2F5A079E00700951 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 				};
 			};
 			buildConfigurationList = 2E4D64CB2F59F57B00700951 /* Build configuration list for PBXProject "resq_ios" */;
@@ -203,6 +278,7 @@
 				2E4D64CF2F59F57B00700951 /* resq_ios */,
 				2E4D64DC2F59F57C00700951 /* resq_iosTests */,
 				2E4D64E62F59F57C00700951 /* resq_iosUITests */,
+				2E4D650E2F5A079E00700951 /* info.plist */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +299,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		2E4D64E52F59F57C00700951 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2E4D650D2F5A079E00700951 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +336,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2E4D650B2F5A079E00700951 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +355,11 @@
 			isa = PBXTargetDependency;
 			target = 2E4D64CF2F59F57B00700951 /* resq_ios */;
 			targetProxy = 2E4D64E82F59F57C00700951 /* PBXContainerItemProxy */;
+		};
+		2E4D65152F5A079E00700951 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2E4D650E2F5A079E00700951 /* info.plist */;
+			targetProxy = 2E4D65142F5A079E00700951 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -402,7 +497,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -434,7 +529,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -533,6 +628,61 @@
 			};
 			name = Release;
 		};
+		2E4D65192F5A079E00700951 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G8K44CR98Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = info.plist/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "RPG.resq-ios.info-plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2E4D651A2F5A079E00700951 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = info.plist/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "RPG.resq-ios.info-plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -568,6 +718,15 @@
 			buildConfigurations = (
 				2E4D64F82F59F57C00700951 /* Debug */,
 				2E4D64F92F59F57C00700951 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2E4D65182F5A079E00700951 /* Build configuration list for PBXNativeTarget "info.plist" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E4D65192F5A079E00700951 /* Debug */,
+				2E4D651A2F5A079E00700951 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

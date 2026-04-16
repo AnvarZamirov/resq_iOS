@@ -22,7 +22,6 @@ private enum ActiveSheet: Identifiable {
 struct ContentView: View {
     @StateObject private var bluetoothService = BluetoothService()
     @StateObject private var viewModel: SOSViewModel
-    @State private var showContacts = false
     @State private var activeSheet: ActiveSheet?
 
     init() {
@@ -68,7 +67,6 @@ struct ContentView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 16)
 
-                // Кнопка SOS
                 Button(action: {
                     if !viewModel.isSendingSOS {
                         withAnimation(.easeInOut(duration: 0.2)) {
@@ -101,7 +99,7 @@ struct ContentView: View {
                 HStack {
                     // Кнопка контактов (слева снизу)
                     Button {
-                        showContacts = true
+                        activeSheet = .contacts
                     } label: {
                         Image(systemName: "person.3.fill")
                             .font(.system(size: 24))
@@ -116,7 +114,7 @@ struct ContentView: View {
 
                     // Кнопка настроек (справа снизу) – пока открывает те же контакты
                     Button {
-                        showContacts = true
+                        activeSheet = .contacts
                     } label: {
                         Image(systemName: "gearshape.fill")
                             .font(.system(size: 24))
@@ -131,19 +129,14 @@ struct ContentView: View {
                 .padding(.bottom, 24)
             }
         }
-        .onChange(of: showContacts) { value in
-            if value {
-                activeSheet = .contacts
-            } else if activeSheet == .contacts {
-                activeSheet = nil
-            }
-        }
-        .onChange(of: viewModel.showSmsComposer) { value in
-            if value {
+        .onChange(of: viewModel.showSmsComposer) { _, newValue in
+            if newValue {
                 activeSheet = .sms
             } else if activeSheet == .sms {
                 activeSheet = nil
+            
             }
+        
         }
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
@@ -152,7 +145,7 @@ struct ContentView: View {
                     initialContacts: viewModel.selectedContacts
                 ) { newContacts in
                     viewModel.saveContacts(newContacts)
-                    showContacts = false
+                    activeSheet = nil
                 }
             case .sms:
                 SMSComposerView(

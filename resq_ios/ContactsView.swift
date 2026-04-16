@@ -61,6 +61,17 @@ struct ContactsView: View {
                             .cornerRadius(8)
                     }
 
+                    Button {
+                        resetSelection()
+                    } label: {
+                        Text("Очистить")
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(Color(red: 0.20, green: 0.20, blue: 0.28))
+                            .cornerRadius(8)
+                    }
+
                     Spacer()
 
                     Text("Выбрано: \(selected.count)/\(maxSelected)")
@@ -102,7 +113,7 @@ struct ContactsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 8)
 
-                // Список контактов
+
                 if permissionDenied {
                     Text("Нет доступа к контактам. Разрешите доступ в настройках.")
                         .foregroundColor(.red)
@@ -178,7 +189,6 @@ struct ContactsView: View {
     private func toggle(contact: EmergencyContact, to newState: Bool) {
         if newState {
             if selected.count >= maxSelected && !selected.contains(contact) {
-                // просто игнорируем – UI уже покажет, что лимит достигнут
                 return
             }
             selected.insert(contact)
@@ -187,17 +197,24 @@ struct ContactsView: View {
         }
     }
 
+    private func resetSelection() {
+        selected.removeAll()
+    }
+
     private func requestContacts() {
         isLoading = true
         let store = CNContactStore()
         store.requestAccess(for: .contacts) { granted, _ in
-            DispatchQueue.main.async {
-                self.isLoading = false
-                if granted {
-                    self.loadContacts(from: store)
-                } else {
+            guard granted else {
+                DispatchQueue.main.async {
+                    self.isLoading = false
                     self.permissionDenied = true
                 }
+                return
+            }
+
+            DispatchQueue.global(qos: .userInitiated).async {
+                self.loadContacts(from: store)
             }
         }
     }
@@ -225,9 +242,14 @@ struct ContactsView: View {
             print("Error fetching contacts: \(error)")
         }
 
-        // Сортируем по имени
+        
         result.sort { $0.name.lowercased() < $1.name.lowercased() }
-        allContacts = result
+
+        DispatchQueue.main.async {
+            self.isLoading = false
+            self.permissionDenied = false
+            self.allContacts = result
+        }
     }
 }
 
@@ -251,7 +273,7 @@ private struct ContactRow: View {
             Button {
                 let newState = !isSelected
                 if newState && maxReached && !isSelected {
-                    // превышение лимита – ничего не делаем
+                    
                     return
                 }
                 onToggle(newState)
